@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>さかなや 港丸 ｜ 気仙沼直送の飲める魚屋（東中野）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#173A52; --navy2:#0F2A3C; --navy-soft:#43708B;
+    --paper:#F5EFE1; --paper2:#EFE7D5; --card:#FBF7EC;
+    --ink:#1F2E37; --ink-soft:#5E6F78; --ink-dim:#94A0A6;
+    --coral:#CD5733; --coral-deep:#A8421F; --coral-soft:#E29572;
+    --line:rgba(31,46,55,.14); --line-d:rgba(245,239,225,.16);
+    --min:"Shippori Mincho",serif;
+    --jost:"Jost",sans-serif;
+    --sans:"Zen Kaku Gothic New",-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--paper);line-height:1.95;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 27px}
+
+  .sample-bar{background:var(--navy2);color:#D6CBB6;text-align:center;font-size:11.5px;letter-spacing:.15em;padding:7px 16px}
+  .sample-bar span{color:var(--coral-soft)}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(245,239,225,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:42px;color:var(--navy)}
+  .brand .nm{font-family:var(--min);font-weight:700;font-size:21px;letter-spacing:.16em;color:var(--navy)}
+  .menu-links{display:flex;gap:28px;font-family:var(--jost);font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--ink-soft)}
+  .menu-links a{transition:color .25s}
+  .menu-links a:hover{color:var(--coral)}
+  .menu-links a:focus-visible{outline:2px solid var(--coral);outline-offset:4px;border-radius:2px}
+
+  /* hero */
+  .hero{position:relative;min-height:86vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+    background:radial-gradient(90% 70% at 50% 20%,#FBF6E9,var(--paper) 66%)}
+  .hero .marlin-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);width:min(86vw,680px);color:var(--navy);opacity:.06}
+  .hero-inner{position:relative;z-index:2;padding:40px 0}
+  .eyebrow{font-family:var(--jost);font-weight:500;font-size:13px;letter-spacing:.28em;color:var(--coral);margin-bottom:20px}
+  .hero h1{font-family:var(--min);font-weight:800;line-height:1.16}
+  .hero h1 .sub-w{display:block;font-size:clamp(13px,2.4vw,16px);letter-spacing:.42em;color:var(--navy-soft);margin-bottom:14px;padding-left:.4em}
+  .hero h1 .nm{display:block;font-size:clamp(58px,14vw,122px);letter-spacing:.14em;color:var(--navy);padding-left:.14em}
+  .latin{font-family:var(--jost);font-weight:500;font-size:clamp(13px,2.4vw,16px);letter-spacing:.45em;color:var(--coral);margin-top:14px;padding-left:.45em}
+  .tagline{font-family:var(--min);font-weight:600;font-size:clamp(16px,3vw,22px);letter-spacing:.12em;margin-top:26px;color:var(--ink)}
+  .hero .sub{font-size:12.5px;letter-spacing:.2em;color:var(--ink-soft);margin-top:16px}
+  .scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-family:var(--jost);font-size:10px;letter-spacing:.3em;color:var(--ink-dim);writing-mode:vertical-rl}
+
+  section{padding:96px 0}
+  .eb{font-family:var(--jost);font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--coral);margin-bottom:12px}
+  h2{font-family:var(--min);font-weight:700;font-size:clamp(25px,4.6vw,34px);letter-spacing:.1em;line-height:1.5;color:var(--navy)}
+  .center{text-align:center}
+  .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 18px}
+  .rule .l,.rule .r{width:42px;height:1px;background:var(--coral)}
+  .rule .mk{width:40px;color:var(--navy)}
+
+  .concept{background:var(--paper)}
+  .concept p{font-family:var(--min);font-weight:500;font-size:clamp(15px,2.3vw,18px);line-height:2.7;letter-spacing:.06em;max-width:630px;margin:24px auto 0;color:var(--ink)}
+  .concept .accent{color:var(--coral)}
+
+  /* fresh (navy) */
+  .fresh{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#EFE6D4;position:relative;overflow:hidden}
+  .fresh .wm{position:absolute;right:-40px;bottom:-30px;width:340px;color:#fff;opacity:.05;transform:scaleX(-1)}
+  .fresh .eb{color:var(--coral-soft)}
+  .fresh h2{color:#FBF4E4}
+  .fresh .lead{font-family:var(--min);font-weight:500;font-size:clamp(15px,2.3vw,18px);line-height:2.4;letter-spacing:.05em;max-width:600px;margin-top:18px;color:#E4DAC6}
+  .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+  .pt{border-top:2px solid rgba(255,255,255,.22);padding-top:18px}
+  .pt .no{font-family:var(--jost);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--coral-soft)}
+  .pt h3{font-family:var(--min);font-weight:600;font-size:18px;letter-spacing:.05em;color:#FBF4E4;margin:8px 0 7px}
+  .pt p{font-size:13px;line-height:1.95;color:#CBBFA9;letter-spacing:.03em}
+
+  /* kakuuchi */
+  .kaku{background:var(--paper)}
+  .kaku .grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .kaku .ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#E3D7BE,#CDB98F);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(31,46,55,.5)}
+  .kaku .ph svg{width:78px;color:var(--navy);opacity:.6}
+  .kaku h2{margin-bottom:6px}
+  .kaku p{font-size:14.5px;line-height:2.1;color:var(--ink);margin-top:14px;letter-spacing:.04em}
+  .kaku .oyster{margin-top:20px;display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--coral-soft);border-radius:30px;padding:9px 18px}
+  .kaku .oyster svg{width:22px;color:var(--coral)}
+  .kaku .oyster b{font-family:var(--min);font-weight:600;color:var(--coral-deep);font-size:14px;letter-spacing:.04em}
+
+  /* menu */
+  .menu{background:var(--paper2)}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 46px;margin-top:52px}
+  .item{border-top:1px solid var(--line);padding-top:18px;display:flex;gap:15px;align-items:flex-start}
+  .item .ic{flex:0 0 auto;width:30px;color:var(--navy);margin-top:3px}
+  .item h3{font-family:var(--min);font-weight:600;font-size:17.5px;letter-spacing:.05em;color:var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .item h3 .price{font-family:var(--jost);font-weight:500;font-size:16px;color:var(--coral);white-space:nowrap}
+  .item p{font-size:12.5px;line-height:1.9;color:var(--ink-soft);margin-top:5px;letter-spacing:.04em}
+  .menu-note{text-align:center;font-size:11.5px;letter-spacing:.07em;color:var(--ink-dim);margin-top:40px}
+
+  /* gallery */
+  .look{background:var(--paper)}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}
+  .tile{aspect-ratio:1/1;border-radius:5px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line)}
+  .tile.t1{background:linear-gradient(160deg,#DCE4DF,#B9C9C4)}
+  .tile.t2{background:linear-gradient(160deg,#E6D8BE,#D2BC90)}
+  .tile.t3{background:linear-gradient(160deg,#D7DEDD,#B2C0C0)}
+  .tile.t4{background:linear-gradient(160deg,#E4D7C0,#CDB793)}
+  .tile.t5{background:linear-gradient(160deg,#DAE2E1,#BCCAC8)}
+  .tile.t6{background:linear-gradient(160deg,#E7DBC4,#D3C098)}
+  .tile-in{color:var(--navy)}
+  .tile-ic{width:42px;margin:0 auto 10px;opacity:.8}
+  .tile-cap{display:block;font-family:var(--min);font-size:12.5px;letter-spacing:.1em;color:var(--ink)}
+
+  /* ig callout */
+  .igband{background:var(--navy);color:#EFE6D4;text-align:center}
+  .igband .eb{color:var(--coral-soft)}
+  .igband h2{color:#FBF4E4}
+  .igband p{font-size:14px;color:#CBBFA9;margin-top:14px;letter-spacing:.04em}
+  .igbtn{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-family:var(--jost);font-weight:500;font-size:13px;letter-spacing:.1em;color:var(--navy);background:var(--paper);border-radius:30px;padding:11px 24px;transition:.25s}
+  .igbtn:hover{background:#fff}
+  .igbtn svg{width:17px}
+
+  /* access */
+  .access{background:var(--paper)}
+  .info-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:48px;margin-top:50px;align-items:start}
+  .info dl{display:grid;grid-template-columns:auto 1fr;gap:16px 24px}
+  .info dt{font-family:var(--jost);font-weight:600;font-size:11.5px;letter-spacing:.16em;color:var(--coral);padding-top:3px}
+  .info dd{font-size:14px;letter-spacing:.04em;line-height:1.85;color:var(--ink)}
+  .info dd small{display:block;color:var(--ink-soft);font-size:12.5px;margin-top:3px}
+  .map-card{background:linear-gradient(160deg,#22455D,var(--navy2));color:#EFE6D4;border-radius:8px;padding:34px 28px;text-align:center;box-shadow:0 18px 40px -24px rgba(31,46,55,.5)}
+  .map-card .mk{width:54px;color:var(--coral-soft);margin:0 auto 14px}
+  .map-card h3{font-family:var(--min);font-weight:600;font-size:17px;letter-spacing:.08em;margin-bottom:6px;color:#FBF4E4}
+  .map-card p{font-size:12.5px;color:#C7BCA6;letter-spacing:.04em}
+
+  footer{background:var(--navy2);color:#C7BCA6;text-align:center;padding:56px 24px 30px}
+  footer .fbrand{display:flex;align-items:center;justify-content:center;gap:11px}
+  footer .fbrand .mk{width:40px;color:var(--coral-soft)}
+  footer .fbrand span{font-family:var(--min);font-weight:700;font-size:22px;letter-spacing:.16em;color:#FBF4E4}
+  footer .ftag{font-family:var(--min);font-size:13px;letter-spacing:.14em;margin-top:10px;color:#C7BCA6}
+  footer .fnote{font-size:10.5px;letter-spacing:.09em;color:#7E8E94;margin-top:24px;line-height:1.95}
+
+  .rev{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .rev.in{opacity:1;transform:none}
+
+  @media(max-width:760px){
+    .menu-links{display:none}
+    section{padding:70px 0}
+    .pts{grid-template-columns:1fr;gap:18px}
+    .kaku .grid{grid-template-columns:1fr;gap:26px}
+    .menu-grid{grid-template-columns:1fr;gap:20px}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .info-grid{grid-template-columns:1fr;gap:32px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="sample-bar">✦&nbsp;&nbsp;これは制作イメージのサンプルです <span>（さかなや 港丸 様へのご提案）</span>&nbsp;&nbsp;✦</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg class="mk" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L62 41"/><path d="M62 41 Q92 23 132 33 Q160 40 184 42 Q160 47 132 54 Q92 62 62 41 Z"/><path d="M80 35 Q92 9 124 17 Q108 26 98 36"/><path d="M184 42 L198 30 M184 42 L198 56"/><path d="M94 47 Q102 60 116 57"/><circle cx="69" cy="40" r="1.8" fill="currentColor" stroke="none"/></svg>
+      <span class="nm">港丸</span>
+    </div>
+    <nav class="menu-links">
+      <a href="#concept">CONCEPT</a>
+      <a href="#fresh">気仙沼直送</a>
+      <a href="#kaku">角打ち</a>
+      <a href="#access">ACCESS</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="marlin-bg" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L62 41"/><path d="M62 41 Q92 23 132 33 Q160 40 184 42 Q160 47 132 54 Q92 62 62 41 Z"/><path d="M80 35 Q92 9 124 17 Q108 26 98 36"/><path d="M184 42 L198 30 M184 42 L198 56"/><path d="M94 47 Q102 60 116 57"/><circle cx="69" cy="40" r="1.8" fill="currentColor" stroke="none"/></svg>
+  <div class="hero-inner wrap">
+    <div class="eyebrow">気仙沼直送 ／ 飲める魚屋</div>
+    <h1><span class="sub-w">さかなや</span><span class="nm">港丸</span></h1>
+    <div class="latin">MINATOMARU</div>
+    <div class="tagline">誰かが命をかけて獲ってきた魚。</div>
+    <div class="sub">気仙沼から直送 ／ 角打ちで一杯 ／ 東中野駅 西口すぐ</div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept" class="concept center">
+  <div class="wrap rev">
+    <div class="rule"><span class="l"></span><svg class="mk" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L62 41"/><path d="M62 41 Q92 23 132 33 Q160 40 184 42 Q160 47 132 54 Q92 62 62 41 Z"/><path d="M80 35 Q92 9 124 17 Q108 26 98 36"/><path d="M184 42 L198 30 M184 42 L198 56"/></svg><span class="r"></span></div>
+    <div class="eb">CONCEPT</div>
+    <h2>港のようにつながる魚屋。</h2>
+    <p>漁師・魚屋・料理人がチームでつくるこれまでにない魚屋です。ただ魚を売るのではなく<span class="accent">獲った漁師の顔や背景ごと</span>お届けします。気仙沼の海から東中野へ。都会にいながら港のように人と人がつながる場所を目指しています。</p>
+  </div>
+</section>
+
+<!-- FRESH (navy) -->
+<section id="fresh" class="fresh">
+  <svg class="wm" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L62 41"/><path d="M62 41 Q92 23 132 33 Q160 40 184 42 Q160 47 132 54 Q92 62 62 41 Z"/><path d="M80 35 Q92 9 124 17 Q108 26 98 36"/><path d="M184 42 L198 30 M184 42 L198 56"/></svg>
+  <div class="wrap">
+    <div class="rev">
+      <div class="eb">FROM KESENNUMA</div>
+      <h2>獲れた翌日に店先へ。</h2>
+      <p class="lead">宮城県・気仙沼の日門定置網から直送。水揚げされたばかりの魚をいちばん新しい状態でお届けします。</p>
+    </div>
+    <div class="pts">
+      <div class="pt rev"><div class="no">01</div><h3>漁師直送で最短1日</h3><p>通常3〜4日かかるところを漁師からの直送で最短1日。鮮度がまるで違います。</p></div>
+      <div class="pt rev"><div class="no">02</div><h3>顔が見える魚</h3><p>誰がどこで獲ったのか。日門定置網の漁師がその日いちばんの魚を選びます。</p></div>
+      <div class="pt rev"><div class="no">03</div><h3>命と向き合う</h3><p>魚の命とその背景を知り語れる場所。ストーリーごと味わってください。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KAKUUCHI -->
+<section id="kaku" class="kaku">
+  <div class="wrap">
+    <div class="grid">
+      <div class="ph rev">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M14 9h12l-2 10a4 4 0 0 1-8 0z"/><path d="M20 23v6"/><path d="M15 29h10"/><path d="M16 13h8"/></svg>
+      </div>
+      <div class="rev">
+        <div class="eb">KAKUUCHI</div>
+        <h2>飲める魚屋の角打ち。</h2>
+        <p>ショーケースに並ぶお刺身や惣菜から好きなものを選んでビールや日本酒とともに。お買い物ついでにふらっと一杯。昼下がりのちょい飲みにもぴったりです。チャージはありません。</p>
+        <div class="oyster">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 19c0-7 6-12 11-12s11 5 11 12c-4 3-8 4-11 4s-7-1-11-4z"/><path d="M9 17c2-2 12-2 14 0"/><path d="M16 11v8"/></svg>
+          <b>名物の岩ガキ。雪解け牡蠣も大人気です。</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu">
+  <div class="wrap">
+    <div class="center rev">
+      <div class="eb">SHOWCASE</div>
+      <h2>その日のおすすめ。</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="item rev">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 20c5-6 19-6 24 0-5 6-19 6-24 0z"/><path d="M30 20l5-3v6z"/><circle cx="15" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <div><h3><span>お刺身3点盛り</span><span class="price">¥1,000〜</span></h3><p>その日いちばんの魚を3種。仕入れで内容は変わります。</p></div>
+      </div>
+      <div class="item rev">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="9" y="14" width="22" height="13" rx="2"/><path d="M9 19h22"/><path d="M14 11v3M26 11v3"/></svg>
+        <div><h3><span>いろんな魚の漬け</span><span class="price">¥680</span></h3><p>漁師直送の魚を丁寧に漬けに。ごはんにもお酒にも。</p></div>
+      </div>
+      <div class="item rev">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M9 22c0-7 6-12 11-12s11 5 11 12c-4 3-8 4-11 4s-7-1-11-4z"/><path d="M13 20c3-2 11-2 14 0"/><path d="M20 14v8"/></svg>
+        <div><h3><span>岩ガキ・雪解け牡蠣</span><span class="price">時価</span></h3><p>その時期いちばんの貝を。看板の人気メニューです。</p></div>
+      </div>
+      <div class="item rev">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 20c5-5 19-5 24 0-5 5-19 5-24 0z"/><path d="M30 20l4-2v4z"/><path d="M14 18c2 1 8 1 10 0"/></svg>
+        <div><h3><span>焼き魚・煮付け</span><span class="price">¥600〜</span></h3><p>その日の魚を焼きや煮付けで。持ち帰りもできます。</p></div>
+      </div>
+      <div class="item rev">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="20" cy="21" r="9"/><path d="M14 12c2 1 4 1 6 0"/><path d="M20 21l5-4"/></svg>
+        <div><h3><span>惣菜いろいろ</span><span class="price">¥300〜</span></h3><p>季節の魚を使った手づくりの一品。ショーケースから選んで。</p></div>
+      </div>
+      <div class="item rev">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M14 10h12l-1 8a5 5 0 0 1-10 0z"/><path d="M20 23v6"/><path d="M15 29h10"/></svg>
+        <div><h3><span>日本酒・ビール</span><span class="price">¥400〜</span></h3><p>魚に合う一杯を。醤油やポン酢、わさびはセルフでどうぞ。</p></div>
+      </div>
+    </div>
+    <p class="menu-note">※ メニュー・価格はサンプル用の参考表示です。 仕入れにより内容は日々変わります。</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="look">
+  <div class="wrap">
+    <div class="center rev">
+      <div class="eb">GALLERY</div>
+      <h2>港丸の風景。</h2>
+    </div>
+    <div class="tiles rev">
+      <div class="tile t1"><div class="tile-in"><svg class="tile-ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M6 20c6-7 22-7 28 0-6 7-22 7-28 0z"/><path d="M34 20l-2-3M34 20l-2 3"/><circle cx="13" cy="20" r="1.5" fill="currentColor" stroke="none"/></svg><span class="tile-cap">気仙沼の鮮魚</span></div></div>
+      <div class="tile t2"><div class="tile-in"><svg class="tile-ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 22c0-7 6-12 12-12s12 5 12 12c-4 3-8 4-12 4s-8-1-12-4z"/><path d="M12 20c4-2 12-2 16 0"/><path d="M20 13v9"/></svg><span class="tile-cap">岩ガキ</span></div></div>
+      <div class="tile t3"><div class="tile-in"><svg class="tile-ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M9 20c5-6 17-6 22 0-5 6-17 6-22 0z"/><path d="M31 20l4-2v4z"/></svg><span class="tile-cap">お刺身</span></div></div>
+      <div class="tile t4"><div class="tile-in"><svg class="tile-ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M14 11h12l-1 8a5 5 0 0 1-10 0z"/><path d="M20 24v6"/><path d="M15 30h10"/></svg><span class="tile-cap">角打ちの一杯</span></div></div>
+      <div class="tile t5"><div class="tile-in"><svg class="tile-ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M9 16h22v3a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M11 22v8M29 22v8"/><path d="M13 12c0-1 14-1 14 0"/></svg><span class="tile-cap">白い暖簾</span></div></div>
+      <div class="tile t6"><div class="tile-in"><svg class="tile-ic" viewBox="0 0 200 84" style="width:60px" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L62 41"/><path d="M62 41 Q92 23 132 33 Q160 40 184 42 Q160 47 132 54 Q92 62 62 41 Z"/><path d="M80 35 Q92 9 124 17 Q108 26 98 36"/><path d="M184 42 L198 30 M184 42 L198 56"/></svg><span class="tile-cap">市場の様子</span></div></div>
+    </div>
+    <p class="menu-note" style="margin-top:34px">※ 実際のサイトにはお店のInstagram（@minatomaru_tgw）のお写真が入ります。</p>
+  </div>
+</section>
+
+<!-- IG CALLOUT -->
+<section class="igband">
+  <div class="wrap rev">
+    <div class="eb">TODAY'S CATCH</div>
+    <h2>その日の仕入れはInstagramで。</h2>
+    <p>水揚げや入荷の様子は毎日ストーリーで配信しています。今日の魚を見てからお越しください。</p>
+    <a class="igbtn" href="https://www.instagram.com/minatomaru_tgw/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+      @minatomaru_tgw
+    </a>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access" class="access">
+  <div class="wrap">
+    <div class="center rev">
+      <div class="eb">ACCESS &amp; INFORMATION</div>
+      <h2>東中野駅 西口すぐ。</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info rev">
+        <dl>
+          <dt>ADDRESS</dt><dd>〒164-0003 東京都中野区東中野2-24-11<small>JR総武線・都営大江戸線 東中野駅 西口すぐ</small></dd>
+          <dt>HOURS</dt><dd>11:00 〜 19:00<small>営業時間中は角打ちもお楽しみいただけます ／ 定休日 日曜</small></dd>
+          <dt>TEL</dt><dd>070-4131-6267<small>チャージなし ／ 全面禁煙</small></dd>
+          <dt>SISTER</dt><dd>SUNDAY JAM's CLUB<small>同じ通り沿いの姉妹店。夜はお寿司で一杯も。</small></dd>
+        </dl>
+      </div>
+      <div class="map-card rev">
+        <svg class="mk" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L62 41"/><path d="M62 41 Q92 23 132 33 Q160 40 184 42 Q160 47 132 54 Q92 62 62 41 Z"/><path d="M80 35 Q92 9 124 17 Q108 26 98 36"/><path d="M184 42 L198 30 M184 42 L198 56"/><circle cx="69" cy="40" r="1.8" fill="currentColor" stroke="none"/></svg>
+        <h3>気仙沼から東中野へ。</h3>
+        <p>運営：The good waves株式会社<br>白いカジキの暖簾が目印です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">
+    <svg class="mk" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L62 41"/><path d="M62 41 Q92 23 132 33 Q160 40 184 42 Q160 47 132 54 Q92 62 62 41 Z"/><path d="M80 35 Q92 9 124 17 Q108 26 98 36"/><path d="M184 42 L198 30 M184 42 L198 56"/></svg>
+    <span>港丸</span>
+  </div>
+  <div class="ftag">気仙沼直送の飲める魚屋</div>
+  <div class="fnote">
+    〒164-0003 東京都中野区東中野2-24-11 ／ 070-4131-6267<br>
+    © さかなや 港丸（MINATOMARU）｜ 本ページは制作サンプル（デザインイメージ）です。
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
